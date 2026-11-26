@@ -4,6 +4,8 @@ Full release notes with details on each version: [GitHub Releases](https://githu
 
 ## Unreleased
 
+- Maintenance: Update Clap, TOML, TOML Edit, and Zstandard, and refresh the CI action and OpenSpec pins.
+
 ## 0.3.8 (2026-11-18)
 
 Lineup reduces filesystem checks when reading unchanged Kimi session state.
