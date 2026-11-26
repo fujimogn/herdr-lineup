@@ -4,7 +4,7 @@ Full release notes with details on each version: [GitHub Releases](https://githu
 
 ## Unreleased
 
-- Maintenance: Update Clap, TOML, TOML Edit, and Zstandard, and refresh the CI action and OpenSpec pins.
+- Maintenance: **Dependencies** update locked Rust crates within the existing Cargo requirements, including clap, toml, toml_edit, zstd, bytes, cc, hashbrown, pin-project-lite, and zeroize. Refresh the CI action and OpenSpec pins and regenerate the binary dependency license notices.
 
 ## 0.3.8 (2026-11-18)
 

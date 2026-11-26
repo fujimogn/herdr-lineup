@@ -18,11 +18,11 @@ and vendored C terms.
 | `anstyle-query@1.1.5` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `base64@0.23.1` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `bitflags@2.13.2` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
-| `bytes@1.12.1` | `MIT` | `MIT` | linux, macos |
+| `bytes@1.12.2` | `MIT` | `MIT` | linux, macos |
 | `cfg-if@1.0.5` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `chrono@0.4.45` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
-| `clap@4.6.8` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
-| `clap_builder@4.6.7` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
+| `clap@4.6.10` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
+| `clap_builder@4.6.10` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `clap_lex@1.1.2` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `colorchoice@1.0.5` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `core-foundation-sys@0.8.7` | `MIT OR Apache-2.0` | `MIT` | macos |
@@ -30,7 +30,7 @@ and vendored C terms.
 | `errno@0.3.15` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `fastrand@2.5.0` | `Apache-2.0 OR MIT` | `MIT` | linux, macos |
 | `getrandom@0.2.17` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
-| `hashbrown@0.17.1` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
+| `hashbrown@0.17.2` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `http@1.5.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `httparse@1.10.1` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `iana-time-zone@0.1.65` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
@@ -56,10 +56,10 @@ and vendored C terms.
 | `strsim@0.11.1` | `MIT` | `MIT` | linux, macos |
 | `subtle@2.6.1` | `BSD-3-Clause` | `BSD-3-Clause` | linux, macos |
 | `tempfile@3.27.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
-| `toml@1.2.1+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
+| `toml@1.2.3+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `toml_datetime@1.1.3+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
-| `toml_edit@0.25.19+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
-| `toml_parser@1.1.5+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
+| `toml_edit@0.25.21+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
+| `toml_parser@1.1.7+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `toml_writer@1.2.0+spec-1.1.0` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
 | `untrusted@0.9.0` | `ISC` | `ISC` | linux, macos |
 | `ureq@3.5.2` | `MIT OR Apache-2.0` | `MIT` | linux, macos |
@@ -68,11 +68,11 @@ and vendored C terms.
 | `utf8parse@0.2.2` | `Apache-2.0 OR MIT` | `MIT` | linux, macos |
 | `webpki-roots@1.0.12` | `CDLA-Permissive-2.0` | `CDLA-Permissive-2.0` | linux, macos |
 | `winnow@1.0.5` | `MIT` | `MIT` | linux, macos |
-| `zeroize@1.9.1` | `Apache-2.0 OR MIT` | `MIT` | linux, macos |
+| `zeroize@1.9.2` | `Apache-2.0 OR MIT` | `MIT` | linux, macos |
 | `zmij@1.0.23` | `MIT` | `MIT` | linux, macos |
-| `zstd@0.14.4` | `BSD-3-Clause` | `BSD-3-Clause` | linux, macos |
-| `zstd-safe@8.3.0` | `BSD-3-Clause` | `BSD-3-Clause` | linux, macos |
-| `zstd-sys@2.1.3+zstd.1.5.7` | `BSD-3-Clause AND BSD-2-Clause` | `BSD-3-Clause AND BSD-2-Clause` | linux, macos |
+| `zstd@0.14.5` | `BSD-3-Clause` | `BSD-3-Clause` | linux, macos |
+| `zstd-safe@8.4.0` | `BSD-3-Clause` | `BSD-3-Clause` | linux, macos |
+| `zstd-sys@2.2.0+zstd.1.6.0` | `BSD-3-Clause AND BSD-2-Clause` | `BSD-3-Clause AND BSD-2-Clause` | linux, macos |
 <!-- dependency-list:end -->
 
 ## License text 1
@@ -83,16 +83,16 @@ Source crates and license files:
 - anstyle@1.0.14 `LICENSE-MIT`
 - anstyle-parse@1.0.0 `LICENSE-MIT`
 - anstyle-query@1.1.5 `LICENSE-MIT`
-- clap@4.6.8 `LICENSE-MIT`
-- clap_builder@4.6.7 `LICENSE-MIT`
+- clap@4.6.10 `LICENSE-MIT`
+- clap_builder@4.6.10 `LICENSE-MIT`
 - clap_lex@1.1.2 `LICENSE-MIT`
 - colorchoice@1.0.5 `LICENSE-MIT`
 - is_terminal_polyfill@1.70.2 `LICENSE-MIT`
 - serde_spanned@1.1.3 `LICENSE-MIT`
-- toml@1.2.1+spec-1.1.0 `LICENSE-MIT`
+- toml@1.2.3+spec-1.1.0 `LICENSE-MIT`
 - toml_datetime@1.1.3+spec-1.1.0 `LICENSE-MIT`
-- toml_edit@0.25.19+spec-1.1.0 `LICENSE-MIT`
-- toml_parser@1.1.5+spec-1.1.0 `LICENSE-MIT`
+- toml_edit@0.25.21+spec-1.1.0 `LICENSE-MIT`
+- toml_parser@1.1.7+spec-1.1.0 `LICENSE-MIT`
 - toml_writer@1.2.0+spec-1.1.0 `LICENSE-MIT`
 
 ````text
@@ -187,7 +187,7 @@ DEALINGS IN THE SOFTWARE.
 
 Source crates and license files:
 
-- bytes@1.12.1 `LICENSE`
+- bytes@1.12.2 `LICENSE`
 
 ````text
 Copyright (c) 2018 Carl Lerche
@@ -474,7 +474,7 @@ DEALINGS IN THE SOFTWARE.
 
 Source crates and license files:
 
-- hashbrown@0.17.1 `LICENSE-MIT`
+- hashbrown@0.17.2 `LICENSE-MIT`
 
 ````text
 Copyright (c) 2016 Amanieu d'Antras
@@ -1588,7 +1588,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Source crates and license files:
 
-- zeroize@1.9.1 `LICENSE-MIT`
+- zeroize@1.9.2 `LICENSE-MIT`
 
 ````text
 Copyright (c) 2018-2026 The RustCrypto Project Developers
@@ -1622,7 +1622,7 @@ DEALINGS IN THE SOFTWARE.
 
 Source crates and license files:
 
-- zstd-sys@2.1.3+zstd.1.5.7 `LICENSE.BSD-2-Clause`
+- zstd-sys@2.2.0+zstd.1.6.0 `LICENSE.BSD-2-Clause`
 
 ````text
 The decoders for legacy formats, in zstd/lib/legacy/, include code under the
@@ -1660,7 +1660,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Source crates and license files:
 
-- zstd-sys@2.1.3+zstd.1.5.7 `LICENSE.BSD-3-Clause`
+- zstd-sys@2.2.0+zstd.1.6.0 `LICENSE.BSD-3-Clause`
 
 ````text
 The auto-generated bindings are under the 3-clause BSD license:
@@ -1701,9 +1701,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Source crates and license files:
 
-- zstd@0.14.4 `LICENSE`
-- zstd-safe@8.3.0 `LICENSE`
-- zstd-sys@2.1.3+zstd.1.5.7 `LICENSE`
+- zstd@0.14.5 `LICENSE`
+- zstd-safe@8.4.0 `LICENSE`
+- zstd-sys@2.2.0+zstd.1.6.0 `LICENSE`
 
 ````text
 BSD 3-Clause License
