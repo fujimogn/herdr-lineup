@@ -5,6 +5,7 @@ Full release notes with details on each version: [GitHub Releases](https://githu
 ## Unreleased
 
 - Maintenance: **Dependencies** update locked Rust crates within the existing Cargo requirements, including clap, toml, toml_edit, zstd, bytes, cc, hashbrown, pin-project-lite, and zeroize. Refresh the CI action and OpenSpec pins and regenerate the binary dependency license notices.
+- Maintenance: **Dependencies** update cc to 1.12.0 and find-msvc-tools to 0.1.16.
 
 ## 0.3.8 (2026-11-18)
 
