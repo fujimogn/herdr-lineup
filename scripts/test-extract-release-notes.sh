@@ -124,4 +124,65 @@ rm "$fixture_dir/changelog"
 check_failure 1.2.3
 test -s "$fixture_dir/error"
 
+cat > "$fixture_dir/changelog" <<'CHANGELOG'
+## 2026-11
+
+- **Next (2026-11-14/⏳)**: Pending.
+
+### 1.2.3 (2026-11-13)
+
+Release summary.
+
+- **Title (2026-10-31/[v1.2.3](https://example.com/releases/tag/v1.2.3), context)**: Fix: Keeps the explanation.
+  More detail.
+
+#### Follow-up
+
+No change.
+
+````markdown
+```
+### 1.2.3 (2026-11-13)
+- **Example (2026-11-13/⏳)**: This is not a release item.
+````
+
+### 1.2.2 (2026-11-11)
+
+An older summary.
+
+## 2026-10
+
+### 1.2.1 (2026-10-13)
+
+Another month.
+CHANGELOG
+cat > "$fixture_dir/expected" <<'NOTES'
+### 1.2.3 (2026-11-13)
+
+Release summary.
+
+- **Title (context)**: Fix: Keeps the explanation.
+  More detail.
+
+#### Follow-up
+
+No change.
+
+````markdown
+```
+### 1.2.3 (2026-11-13)
+- **Example (2026-11-13/⏳)**: This is not a release item.
+````
+NOTES
+check_output 1.2.3
+
+printf '\n### 1.2.3 (2026-10-12)\n\nAmbiguous release.\n' >> "$fixture_dir/changelog"
+check_failure 1.2.3
+
+# Reject unresolved entries and links belonging to another release.
+for stamp in '⏳' 'v1.2.2' '[v1.2.3](https://example.com/releases/tag/v1.2.2)'; do
+  printf '## 2026-11\n\n### 1.2.3 (2026-11-13)\n\nSummary.\n\n- **Entry (2026-11-13/%s)**: Body.\n' "$stamp" > "$fixture_dir/changelog"
+  check_failure 1.2.3
+done
+
 echo 'release notes extraction tests passed'

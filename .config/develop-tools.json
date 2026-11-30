@@ -17,6 +17,7 @@
       { "path": "herdr-plugin.toml", "kind": "toml-root" },
       { "path": "Cargo.lock", "kind": "cargo-lock" }
     ],
+    "changelogStamp": true,
     "notes": { "mode": "ai", "fallback": "changelog-section", "language": "en", "audience": "public" }
   }
 }

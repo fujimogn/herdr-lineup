@@ -6,44 +6,39 @@ Maintainer-facing release process, following the structure of
 Pushing a `v*` tag triggers `.github/workflows/release.yml`, which
 builds the binaries and creates a GitHub Release in this public repository. Marketplace
 discovery is automatic for public repositories with the `herdr-plugin` topic
-and a valid manifest; a listing is not a Herdr review. A human creates and
-pushes the tag. The workflow never tags or pushes on its own.
+and a valid manifest; a listing is not a Herdr review. A human prepares and
+pushes the tag after verification. The workflow never tags or pushes on its own.
 
 ## Steps
 
-1. **Bump the version.** Pick `X.Y.Z` and update `package.version` in
-   `Cargo.toml` and the top-level `version` in `herdr-plugin.toml` together.
-   Check the static values in the README badges against `herdr-plugin.toml` and `rust-toolchain.toml`.
-   The README uses images from `main`; replacing one changes it for every published README that links to that URL.
-2. **Update the changelog.** Rename `## Unreleased` to
-   `## X.Y.Z (YYYY-MM-DD)` using the release date, then add a fresh empty
-   `## Unreleased` section above it. Each populated section starts with a
-   one-sentence summary followed by `- Fix: ` and/or `- Feature: ` bullets.
-   Use **bold** areas and describe user-visible behavior without trailing PR or
-   commit references. Keep the GitHub Releases link at the top of the file.
-3. **Refresh the lock.** Run `cargo check` with the pinned toolchain so the
-   `herdr-lineup` entry in `Cargo.lock` records the new version. Keep all three
-   version declarations aligned; subsequent checks use `--locked`.
-4. **Verify before committing.** Check the version and preview the exact release
-   notes from the repository root:
+1. **Prepare the changelog.** Keep new items directly under their `## YYYY-MM`
+   month as `- **Title (YYYY-MM-DD/⏳)**: Body`. Under the release month add
+   `### X.Y.Z (YYYY-MM-DD)` and its summary paragraph. Leave pending items at
+   month level so the pinned tool can carry them into the release section.
+   Keep the GitHub Releases link at the top of the file.
+2. **Commit and verify the preparation.** Stage the changelog and run
+   `.develop-tools/resolve ci check-staged-docs`. On the reviewed `develop`
+   preparation commit, run `.develop-tools/resolve release release check` to
+   satisfy the pinned release tool's platform check. On that same clean
+   `develop`, with local `main` at the verified remote `main`, run
+   `.develop-tools/resolve release release X.Y.Z --no-ai`. It updates the three
+   declared version files, moves pending items into the dated subsection,
+   writes their Release links, and prepares an annotated tag locally. Keep
+   the tag local until the release commit passes the checks in steps 4 and 5.
+3. **Verify the generated release commit.** From the repository root, check
+   version consistency and compare the dated subsection with the generated
+   annotation:
    ```sh
    .develop-tools/resolve ci check-release-version
    scripts/extract-release-notes.sh X.Y.Z
    scripts/test-check-release-gate.sh
    ```
-   The version check must exit 0; before the tag exists it compares the version
-   files declared under `release.versionFiles` in `.config/develop-tools.json`. The
-   resolver downloads the pinned public develop-tools release and verifies its
-   SHA-256 against `.config/develop-tools.json`. CI on `develop` and pull requests
-   runs `.develop-tools/resolve ci develop-docs-check --tracked` with the
-   `public-independent` profile and `.config/island-docs-scopes.json`. This checks
-   resident-document warnings, links, indexes, and byte limits without imposing
-   shared changelog, TODO layout, or required-file rules. The Develop tools
-   workflow on `main` also smoke-tests the pinned tools. The extractor accepts
-   an optional changelog path: `scripts/extract-release-notes.sh X.Y.Z CHANGELOG.md`.
-   Its output includes the dated version heading through the line before the
-   next `## ` heading, trimming surrounding blank lines. A missing section or
-   malformed date heading fails; `Unreleased` is not a substitute.
+   The extractor accepts an optional changelog path. It prints the dated
+   subsection, its summary, and the items before the next version or month,
+   with date and stamp metadata removed from the public item titles.
+   CI on `develop` and pull requests uses the `public-independent` profile
+   for links, indexes, byte limits, and resident-document checks. It also
+   exercises the release note extractor and tag gate.
    Run the full development checks on Linux and macOS with the pinned toolchain:
    ```sh
    cargo fmt --all --check
@@ -66,8 +61,8 @@ pushes the tag. The workflow never tags or pushes on its own.
    the Linux run does not establish macOS runtime behavior.
    Do not stop or restart the Herdr server or attach a client to a user's
    running session during verification.
-5. **Land the release preparation.** Commit the version, changelog, and lockfile
-   together using the conventions in `AGENTS.md`, and push them to `develop`,
+4. **Land the generated release commit.** Push the version, changelog, and lockfile
+   commit to `develop`,
    where day-to-day changes land and `ci-develop.yml` runs the light checks.
    Then fast-forward `main` to that reviewed `develop` commit and push `main`;
    the push runs the full checks in `ci.yml`. Confirm CI is green for that
@@ -84,23 +79,17 @@ pushes the tag. The workflow never tags or pushes on its own.
    The workflow calls the shared platform check, which runs Clippy, a release
    build, nextest, and doc tests on each OS in `platforms` (`linux` and
    `macos`). The commit must already be on `origin/main`, and `gh` must be
-   authenticated. Tag only after that run succeeds.
-6. **Push the release tag.** Before tagging, confirm that the changelog heading's
-   date matches the tag date: the tagger date of an annotated tag, or the commit
-   date of a lightweight tag. If release preparation happened
-   earlier, update the date and land that reviewed change first. A human tags
-   the verified release commit on `main` and pushes only the tag. Use an unsigned
-   annotation and `--cleanup=verbatim` to preserve Markdown headings exactly:
+   authenticated. Push the prepared tag only after that run succeeds.
+5. **Push the release tag.** Before pushing the prepared tag, confirm its
+   commit is the verified release commit and its tagger date matches the
+   changelog subsection. If they differ, prepare and verify a corrected
+   release commit before publishing. A human pushes only the verified tag:
    ```sh
-   notes_file=$(mktemp /tmp/herdr-lineup-release-notes.XXXXXX)
-   scripts/extract-release-notes.sh X.Y.Z > "$notes_file" &&
-     git -c tag.gpgSign=false tag -a vX.Y.Z <release-commit> --cleanup=verbatim -F "$notes_file" &&
-     git push origin vX.Y.Z
-   rm "$notes_file"
+   git push origin vX.Y.Z
    ```
    Before any build, the workflow requires the tag's commit to be reachable
    from `origin/main`, the latest CI `push` run for that commit on `main` to
-   have succeeded, and the `## X.Y.Z (YYYY-MM-DD)` heading to match the
+   have succeeded, and the `### X.Y.Z (YYYY-MM-DD)` heading to match the
    tag date. The gate explicitly refetches the tag
    because checkout may replace a pushed annotated tag with a lightweight
    local ref; it also checks that the fetched tag points to the checked-out
@@ -110,13 +99,12 @@ pushes the tag. The workflow never tags or pushes on its own.
    `cargo test --locked`, builds on `ubuntu-latest` and `macos-latest`, and
    creates a GitHub Release titled
    `vX.Y.Z`. A nonempty annotated tag message takes precedence for the body;
-   the command above uses the full extracted notes, including
-   `## X.Y.Z (YYYY-MM-DD)`. Lightweight tags and empty annotations fall back
+   the pinned release tool generates that annotation from the dated subsection. Lightweight tags and empty annotations fall back
    to the dated changelog section. The attachments are the Linux and macOS archives
    plus `SHA256SUMS.txt`. Missing release notes fail publication. Re-running
    the same tag rebuilds and verifies the artifacts; if its GitHub Release
    already exists, publication succeeds without changing its notes or assets.
-7. **Verify the release.** Confirm the workflow succeeded and the GitHub Release
+6. **Verify the release.** Confirm the workflow succeeded and the GitHub Release
    has the expected title, dated notes, both platform archives, and checksums.
    Compare the downloaded artifacts with `SHA256SUMS.txt` before using them.
    Confirm that the public repository still has the `herdr-plugin` GitHub topic

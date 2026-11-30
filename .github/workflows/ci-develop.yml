@@ -27,6 +27,10 @@ jobs:
       - uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
       - name: Check documentation
         run: .develop-tools/resolve ci develop-docs-check --tracked
+      - name: Check release notes and tag gate
+        run: |
+          scripts/test-extract-release-notes.sh
+          scripts/test-check-release-gate.sh
       - name: gitleaks
         run: |
           set -eu

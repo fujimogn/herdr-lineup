@@ -27,7 +27,9 @@ git merge-base --is-ancestor "$commit" refs/remotes/origin/main || fail "$tag co
 tag_date=$(git for-each-ref --format='%(creatordate:short)' "refs/tags/$tag")
 [[ $tag_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "invalid tag date"
 notes=$(scripts/extract-release-notes.sh "$version" "$changelog") || fail "missing release notes"
-[[ ${notes%%$'\n'*} == "## $version ($tag_date)" ]] || fail "CHANGELOG date differs from tag date $tag_date"
+heading=${notes%%$'\n'*}
+[[ $heading == "### $version ($tag_date)" || $heading == "## $version ($tag_date)" ]] ||
+  fail "CHANGELOG date differs from tag date $tag_date"
 
 [[ ${GITHUB_REPOSITORY:-} =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || fail 'GITHUB_REPOSITORY is missing or invalid'
 gh_error_file=$(mktemp) || fail 'cannot prepare CI request'

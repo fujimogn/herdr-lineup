@@ -57,6 +57,10 @@ gate
 [[ $(< "$fixture_dir/output") == *'release gate passed'* ]]
 [[ $(wc -l < "$TEST_GH_CALLS") -eq 1 ]]
 
+printf '## 2026-10\n\n### 1.2.3 (2026-10-18)\n\nRelease summary.\n' > "$fixture_dir/changelog"
+gate
+[[ $(< "$fixture_dir/output") == *'release gate passed'* ]]
+
 TEST_ON_MAIN=no failure 'not on origin/main'
 unset TEST_ON_MAIN
 TEST_FETCH_OK=no failure 'cannot fetch'

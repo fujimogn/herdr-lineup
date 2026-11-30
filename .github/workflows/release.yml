@@ -93,7 +93,7 @@ jobs:
           pattern: artifact-*
           path: dist/
           merge-multiple: true
-      # Use a nonempty tag annotation, otherwise scripts/extract-release-notes.sh.
+      # Use a nonempty tag annotation, otherwise render the dated CHANGELOG section.
       # Inspect the object type: a lightweight tag's %(contents) is the commit message.
       # Refetch from origin before reading; checkout may not preserve the annotation.
       - name: Assemble checksums and release notes
@@ -109,8 +109,7 @@ jobs:
           if [ -n "${annotation//[[:space:]]/}" ]; then
             printf '%s\n' "$annotation" > RELEASE_NOTES.md
           else
-            version="${GITHUB_REF_NAME#v}"
-            scripts/extract-release-notes.sh "$version" > RELEASE_NOTES.md
+            scripts/extract-release-notes.sh "${GITHUB_REF_NAME#v}" > RELEASE_NOTES.md
           fi
       - name: Publish GitHub Release if absent
         env:
