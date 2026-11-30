@@ -30,7 +30,7 @@ jobs:
       - name: Check version consistency
         run: |
           git update-ref refs/heads/main refs/remotes/origin/main
-          .develop-tools/resolve ci check-release-version
+          .config/develop-tools/resolve ci check-release-version
 
   build:
     name: Build (${{ matrix.os }})

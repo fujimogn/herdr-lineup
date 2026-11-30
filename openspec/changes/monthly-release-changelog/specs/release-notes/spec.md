@@ -85,7 +85,7 @@ SHALL verify versions, build checked artifacts, and publish a GitHub Release.
 - **THEN** it follows these packaging, permission, and publication rules:
 
 The release workflow SHALL run on a human-pushed `v*` tag, verify version
-consistency through `.develop-tools/resolve` and create a GitHub Release titled
+consistency through `.config/develop-tools/resolve` and create a GitHub Release titled
 `vX.Y.Z`. The published body SHALL use a nonempty annotated tag message,
 with the dated extractor output as fallback for an empty annotation or
 a lightweight tag. It SHALL attach Linux and macOS
@@ -153,6 +153,6 @@ validation for a monthly subsection and keep the legacy format fixture.
 #### Scenario: Preview the publication body before tagging
 
 - **WHEN** a maintainer follows the guide to prepare X.Y.Z
-- **THEN** they run `.develop-tools/resolve ci check-release-version` and
+- **THEN** they run `.config/develop-tools/resolve ci check-release-version` and
   `scripts/extract-release-notes.sh X.Y.Z` on the generated version commit
 - **AND** the preview uses the same extraction contract as the publishing fallback

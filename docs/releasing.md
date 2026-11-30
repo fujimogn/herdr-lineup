@@ -17,11 +17,11 @@ pushes the tag after verification. The workflow never tags or pushes on its own.
    month level so the pinned tool can carry them into the release section.
    Keep the GitHub Releases link at the top of the file.
 2. **Commit and verify the preparation.** Stage the changelog and run
-   `.develop-tools/resolve ci check-staged-docs`. On the reviewed `develop`
-   preparation commit, run `.develop-tools/resolve release release check` to
+   `.config/develop-tools/resolve ci check-staged-docs`. On the reviewed `develop`
+   preparation commit, run `.config/develop-tools/resolve release release check` to
    satisfy the pinned release tool's platform check. On that same clean
    `develop`, with local `main` at the verified remote `main`, run
-   `.develop-tools/resolve release release X.Y.Z --no-ai`. It updates the three
+   `.config/develop-tools/resolve release release X.Y.Z --no-ai`. It updates the three
    declared version files, moves pending items into the dated subsection,
    writes their Release links, and prepares an annotated tag locally. Keep
    the tag local until the release commit passes the checks in steps 4 and 5.
@@ -33,7 +33,7 @@ pushes the tag after verification. The workflow never tags or pushes on its own.
    version consistency and compare the dated subsection with the generated
    annotation:
    ```sh
-   .develop-tools/resolve ci check-release-version
+   .config/develop-tools/resolve ci check-release-version
    scripts/extract-release-notes.sh X.Y.Z
    scripts/test-check-release-gate.sh
    ```
@@ -73,7 +73,7 @@ pushes the tag after verification. The workflow never tags or pushes on its own.
    release commit. CI runs on Linux only; check every declared OS
    on the release commit before tagging:
    ```sh
-   .develop-tools/resolve release release check
+   .config/develop-tools/resolve release release check
    ```
    It dispatches `.github/workflows/platform-check.yml` (the
    `release.preflightWorkflow` in `.config/develop-tools.json`) on the integration
@@ -181,7 +181,7 @@ checkout locally; an archive checksum alone does not establish publisher trust.
 
 Follow Semantic Versioning. The release tag `vX.Y.Z`, `Cargo.toml`,
 `herdr-plugin.toml`, and the `herdr-lineup` entry in `Cargo.lock` must agree.
-`check-release-version`, run through `.develop-tools/resolve`, enforces consistency
+`check-release-version`, run through `.config/develop-tools/resolve`, enforces consistency
 in CI and the release workflow. On a tagged commit it also requires the tag to
 match the declared version and the commit to be on `main`.
 An unpublished local version bump does not constitute a release; choose the next

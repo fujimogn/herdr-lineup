@@ -50,7 +50,7 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             git update-ref refs/heads/main refs/remotes/origin/main
           fi
-          .develop-tools/resolve ci check-release-version
+          .config/develop-tools/resolve ci check-release-version
       - name: Test release notes extraction
         run: scripts/test-extract-release-notes.sh
       - name: Test release gate
