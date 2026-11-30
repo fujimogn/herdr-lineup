@@ -6,7 +6,7 @@ Full release notes with details on each version: [GitHub Releases](https://githu
 
 ## 2026-12
 
-- **Repository housekeeping (2026-12-01/⏳)**: Maintenance: remove stale local code-index ignore rules and release-guide references.
+- **Repository housekeeping (2026-12-01/⏳)**: Maintenance: remove retired code-index references from current release documentation and keep generated indexes ignored.
 
 ## 2026-11
 
