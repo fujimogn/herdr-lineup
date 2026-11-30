@@ -1,8 +1,7 @@
 # Current specifications
 
 Accepted behavior lives in these capability directories. Archived proposals live in
-`../changes/archive/`, including `2026-10-13-add-lineup-v1/` and
-`2026-10-13-graphify-release-notes/`.
+`../changes/archive/`.
 
 - `daemon-lifecycle`: one daemon per Herdr session, diagnostics, bounded
   configuration, and opt-in sidebar and font actions.

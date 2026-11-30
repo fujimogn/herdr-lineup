@@ -1,7 +1,6 @@
 # Releasing herdr-lineup
 
-Maintainer-facing release process, following the structure of
-[graphify's release guide](https://github.com/Graphify-Labs/graphify/blob/v8/RELEASING.md).
+Release process for maintainers.
 
 Pushing a `v*` tag triggers `.github/workflows/release.yml`, which
 builds the binaries and creates a GitHub Release in this public repository. Marketplace

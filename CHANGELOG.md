@@ -4,6 +4,10 @@ Full release notes with details on each version: [GitHub Releases](https://githu
 
 > Earlier development before the first release is recorded in git history.
 
+## 2026-12
+
+- **Repository housekeeping (2026-12-01/⏳)**: Maintenance: remove stale local code-index ignore rules and release-guide references.
+
 ## 2026-11
 
 - **Dependencies (2026-11-29/⏳)**: Maintenance: update cc to 1.12.0 and find-msvc-tools to 0.1.16.
