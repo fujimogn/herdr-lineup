@@ -6,7 +6,7 @@ fixtures, and limits are mapped in
 Working rules are in [the follow-up plan](docs/plans/review-followups-plan.md).
 Publication and artifacts are recorded by the
 [v0.3.8 tag and GitHub Release](https://github.com/fujimogn/herdr-lineup/releases/tag/v0.3.8).
-Work waiting for the next release is in the `Unreleased` section of
+Work waiting for the next release uses `/⏳` under the month headings in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Open

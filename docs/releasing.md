@@ -25,7 +25,11 @@ pushes the tag after verification. The workflow never tags or pushes on its own.
    declared version files, moves pending items into the dated subsection,
    writes their Release links, and prepares an annotated tag locally. Keep
    the tag local until the release commit passes the checks in steps 4 and 5.
-3. **Verify the generated release commit.** From the repository root, check
+3. **Verify the generated release commit.** Check the static README badges
+   against `rust-toolchain.toml` and the minimum Herdr version in
+   `herdr-plugin.toml`. The README uses images from `main`; replacing one
+   changes the image shown by every published README that refers to it.
+   From the repository root, check
    version consistency and compare the dated subsection with the generated
    annotation:
    ```sh

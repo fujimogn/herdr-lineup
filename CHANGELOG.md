@@ -2,7 +2,7 @@
 
 Full release notes with details on each version: [GitHub Releases](https://github.com/fujimogn/herdr-lineup/releases)
 
-> Older entries remain in git history.
+> Earlier development before the first release is recorded in git history.
 
 ## 2026-11
 
