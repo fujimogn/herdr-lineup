@@ -1,6 +1,11 @@
 schema: spec-driven
 
 context: |
+  <!-- BEGIN develop-meta:openspec-context:context sha256=fe9c88fb250267abe2b9c50cec2e726f19109491826dee992ac61d6e7d043517 -->
+  Write OpenSpec artifacts in English according to this repository's language convention.
+  Create a change before implementing behavior changes to CLI, hooks, CI, distribution, or shared workflows. Use the regular documentation workflow for records, TODO maintenance, and typos.
+  Read AGENTS.md and this repository's definitions for scope and sources of truth.
+  <!-- END develop-meta:openspec-context:context -->
   herdr-lineup is a single-crate Rust Herdr plugin for macOS and Linux.
   It combines agent logos, semantic state, context usage, weekly remaining
   quota, and the locally known origin/main commit time in sidebar metadata.
@@ -10,8 +15,20 @@ context: |
   Fonts and terminal codepoint maps belong to the user's terminal setup.
   Sidebar configuration is user-owned; changes to it are strictly opt-in.
 rules:
+  # BEGIN develop-meta:openspec-context:missing-rules sha256=5532280d6c1d4540d5fe3a422ad0202780de4031b72267400af94514b2918853
+  design:
+    - 'Describe this change''s approach and refer to the source of long-term decisions.'
+  proposal:
+    - 'Describe the behavioral scope and refer to the applicable sources of truth.'
+  # END develop-meta:openspec-context:missing-rules
   specs:
+    # BEGIN develop-meta:openspec-context:rule-specs sha256=44f68edfefc69cb8a0e830af1bff462ee1e0391c9693e2027fced5b586be3988
+    - 'Write observable requirements and testable scenarios.'
+    # END develop-meta:openspec-context:rule-specs
     - Use testable SHALL requirements and WHEN/THEN scenarios.
     - Keep missing usage distinct from a measured zero.
   tasks:
+    # BEGIN develop-meta:openspec-context:rule-tasks sha256=51f62ad6dc5318740fa42c19493e105b3e4498b2b3ff02ec3d572e3b4299958f
+    - 'Pair implementation with verification and mark only verified tasks complete.'
+    # END develop-meta:openspec-context:rule-tasks
     - Keep implementation tasks unchecked until executable behavior is verified.
