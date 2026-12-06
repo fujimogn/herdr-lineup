@@ -28,6 +28,10 @@ ureq = { version = "3.4", default-features = false, features = ["rustls"] }
 [dev-dependencies]
 tempfile = { version = "3", default-features = false }
 
+[[test]]
+name = "resource-lifecycle"
+path = "tests/resource_lifecycle.rs"
+
 [profile.release]
 opt-level = "z"
 lto = true
