@@ -21,7 +21,7 @@
     "renovate"
   ],
   "prConcurrentLimit": 5,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {"enabled": true},
   "lockFileMaintenance": {
     "enabled": false
   },
@@ -30,11 +30,19 @@
       "description": "Group compatible updates into a few weekly PRs",
       "matchUpdateTypes": [
         "minor",
-        "patch",
-        "digest",
-        "pinDigest"
+        "patch"
       ],
-      "groupName": "weekly compatible dependency updates"
+      "groupName": "weekly compatible dependency updates",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "ignoreTests": false
+    },
+    {
+      "description": "Group weekly digest and pinDigest updates for manual merging",
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "groupName": "weekly dependency digest updates",
+      "automerge": false
     },
     {
       "description": "Keep Cargo requirement ranges and update resolved versions in the lockfile",
@@ -49,7 +57,8 @@
         "major"
       ],
       "groupName": null,
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "automerge": false
     },
     {
       "description": "Treat 0.x minor updates as major and approve each one",
@@ -58,7 +67,8 @@
         "minor"
       ],
       "groupName": null,
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "automerge": false
     },
     {
       "description": "Keep the Rust toolchain fully pinned and approve every update",
@@ -66,7 +76,8 @@
         "rust-toolchain"
       ],
       "groupName": null,
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "automerge": false
     },
     {
       "description": "Update action pins in distributed workflows at their source",
