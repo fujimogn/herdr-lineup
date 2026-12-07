@@ -17,6 +17,7 @@
     "before 6am on monday"
   ],
   "automerge": false,
+  "platformAutomerge": false,
   "labels": [
     "renovate"
   ],
