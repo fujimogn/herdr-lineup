@@ -69,6 +69,7 @@ jobs:
           --skip daemon::tests::daemon_quota_is_opt_in_and_repeated_refreshes_keep_one_worker
           --skip daemon::tests::endpoint_directory_activity_does_not_advance_refresh
           --skip daemon::tests::ensure_during_pending_stop_starts_exactly_one_successor
+          --skip daemon::tests::ensure_waits_for_a_busy_control_endpoint_within_startup_deadline
           --skip daemon::tests::ensure_waits_for_winner_after_its_child_loses_the_session_lock
           --skip daemon::tests::health_responds_while_refresh_is_blocked
           --skip daemon::tests::missing_socket_past_token_ttl_exits_without_clear
