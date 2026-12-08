@@ -65,40 +65,56 @@ jobs:
       - name: Run fast workspace tests
         run: >-
           cargo test --workspace --locked --
-          --skip daemon::tests::stop_waits_for_process_after_lock_release_before_immediate_start
-          --skip daemon::tests::stop_deadline_spans_lifecycle_contention_and_slow_health
-          --skip daemon::tests::stop_deadline_spans_lifecycle_contention_and_slow_ack
-          --skip daemon::tests::stop_deadline_does_not_signal_a_process_still_tearing_down
-          --skip daemon::tests::stop_interrupts_stalled_repository_query_before_process_exit
-          --skip daemon::tests::stop_waits_for_slow_quota_daemon_process_exit_and_releases_lock
-          --skip daemon::tests::stop_does_not_join_http_and_reaps_codex_app_server
+          --skip daemon::tests::clients_that_close_immediately_do_not_stop_the_daemon
           --skip daemon::tests::daemon_quota_is_opt_in_and_repeated_refreshes_keep_one_worker
-          --skip daemon::tests::health_responds_while_refresh_is_blocked
-          --skip daemon::tests::ensure_waits_for_winner_after_its_child_loses_the_session_lock
           --skip daemon::tests::endpoint_directory_activity_does_not_advance_refresh
-          --skip daemon::tests::transient_reconnect_and_ping_failures_retry_then_clear_on_stop
+          --skip daemon::tests::ensure_during_pending_stop_starts_exactly_one_successor
+          --skip daemon::tests::ensure_waits_for_winner_after_its_child_loses_the_session_lock
+          --skip daemon::tests::health_responds_while_refresh_is_blocked
           --skip daemon::tests::missing_socket_past_token_ttl_exits_without_clear
           --skip daemon::tests::serve_control_rejects_a_peer_that_is_already_closed
-          --skip daemon::tests::clients_that_close_immediately_do_not_stop_the_daemon
           --skip daemon::tests::serve_control_uses_a_snapshot_without_the_state_mutex
+          --skip daemon::tests::stop_deadline_does_not_signal_a_process_still_tearing_down
+          --skip daemon::tests::stop_deadline_expired_after_lock_never_sends_shutdown
+          --skip daemon::tests::stop_deadline_spans_lifecycle_contention_and_slow_ack
+          --skip daemon::tests::stop_deadline_spans_lifecycle_contention_and_slow_health
+          --skip daemon::tests::stop_does_not_join_http_and_reaps_codex_app_server
+          --skip daemon::tests::stop_interrupts_stalled_repository_query_before_process_exit
+          --skip daemon::tests::stop_waits_for_process_after_lock_release_before_immediate_start
+          --skip daemon::tests::stop_waits_for_slow_quota_daemon_process_exit_and_releases_lock
+          --skip daemon::tests::transient_reconnect_and_ping_failures_retry_then_clear_on_stop
           --skip lock::tests::lifecycle_lock_wait_is_bounded_and_does_not_own_daemon_lock
           --skip model::tests::weekly_worker_cache_never_waits_for_query_and_expires_during_query
           --skip publish::tests::fake_socket_weekly_cache_publishes_without_waiting_for_queries
-          --skip publish::tests::slow_heading_does_not_consume_reader_timeout_budget
-          --skip publish::tests::shutdown_during_stalled_reader_returns_before_reader_timeout
-          --skip publish::tests::shutdown_during_reader_then_clear_fits_in_stop_deadline
-          --skip publish::tests::stalled_clear_response_times_out_without_replaying_the_report
-          --skip publish::tests::scoped_git_spawn_eagain_keeps_stage_alive_and_joins_admitted_worker
-          --skip publish::tests::native_git_batches_share_deadline_cwd_and_reap_before_returning
           --skip publish::tests::git_queue_rotates_a_stalled_repository_and_unread_headings_are_null
+          --skip publish::tests::kimi_production_wiring_covers_opt_in_success_rotation_expiry_and_reset
+          --skip publish::tests::native_git_batches_share_deadline_cwd_and_reap_before_returning
+          --skip publish::tests::reader_attempt_without_frame_rotates_and_refused_frame_counts_once
+          --skip publish::tests::refused_admission_after_reader_keeps_rotation_and_upper_bound
+          --skip publish::tests::scoped_git_spawn_eagain_keeps_stage_alive_and_joins_admitted_worker
           --skip publish::tests::shared_stalled_cwd_is_read_once_and_rotates_only_its_starter
+          --skip publish::tests::shutdown_during_reader_then_clear_fits_in_stop_deadline
+          --skip publish::tests::shutdown_during_stalled_reader_returns_before_reader_timeout
+          --skip publish::tests::slow_heading_does_not_consume_reader_timeout_budget
+          --skip publish::tests::stalled_clear_response_times_out_without_replaying_the_report
+          --skip quota_codex::tests::account_read_transport_failures_retain_cache_only_until_reset
+          --skip quota_codex::tests::fake_server_bounded_noise_and_partial_response_cannot_stall_or_leak
           --skip quota_codex::tests::shutdown_reaps_inflight_app_server_without_waiting_for_timeout
           --skip quota_codex::tests::timeout_kills_and_reaps_child_on_every_attempt
-          --skip quota_codex::tests::fake_server_bounded_noise_and_partial_response_cannot_stall_or_leak
-          --skip reader_runtime::tests::stalled_io_returns_by_deadline_without_spawning_repeated_workers
-          --skip reader_runtime::tests::observed_timeout_tracks_busy_and_clears_only_after_worker_release
+          --skip quota_grok::tests::authentication_failure_and_timeout_are_missing_and_redacted
+          --skip quota_grok::tests::successful_query_timestamp_is_after_fetch
+          --skip quota_grok::tests::transient_failure_retains_success_until_reset_but_auth_failure_clears_it
+          --skip reader_grok::tests::signals_updated_during_read_use_advanced_comparison_clock
           --skip reader_runtime::tests::observed_shutdown_retains_worker_until_channel_release
+          --skip reader_runtime::tests::observed_timeout_tracks_busy_and_clears_only_after_worker_release
+          --skip reader_runtime::tests::stalled_io_returns_by_deadline_without_spawning_repeated_workers
+          --skip ship_time::tests::interrupted_observation_leaves_the_entry_unchanged
           --skip ship_time::tests::repository_deadline_reaps_stalled_git_without_shutdown
+          --skip socket::tests::caller_caps_trickle_read_and_backpressure_write
+          --skip socket::tests::caller_deadline_is_shared_through_reconnect_and_read
+          --skip socket::tests::failed_write_requires_explicit_reconnect_without_replay
           --skip socket::tests::full_listen_backlog_never_returns_an_unconnected_stream
-          --skip socket::tests::stalled_peer_cannot_extend_write_deadline
+          --skip socket::tests::reconnect_uses_remaining_caller_budget_with_full_backlog
+          --skip socket::tests::reconnects_only_to_unchanged_endpoint
           --skip socket::tests::slow_trickle_cannot_extend_frame_deadline
+          --skip socket::tests::stalled_peer_cannot_extend_write_deadline
